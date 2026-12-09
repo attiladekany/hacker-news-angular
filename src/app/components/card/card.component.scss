@@ -3,17 +3,44 @@ $margin: 100;
 $linkColor: #7a7878;
 
 .header-image {
-  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-red);
+  font-size: 24px;
 }
 
 .flex-container {
   display: flex;
 }
 
+.card-time {
+  display: flex;
+  align-items: center;
+
+  .clock-icon {
+    margin: 0 5px;
+  }
+}
+
+.card-score {
+  display: flex;
+  align-items: center;
+
+  .star-icon {
+    margin: 0 5px;
+  }
+}
+
 .hacker-card {
   .card-subtitle {
     text-align: right;
   }
+}
+
+.card-title-link {
+  color: inherit;
+  text-decoration: none;
 }
 
 .mat-mdc-card.mdc-card:hover {
@@ -49,7 +76,7 @@ $linkColor: #7a7878;
   }
 
   .outer-link:visited {
-    color: $pink;
+    color: $red;
   }
 }
 
@@ -64,7 +91,7 @@ $linkColor: #7a7878;
     }
 
     .hn-user-link:hover {
-      color: $pink;
+      color: $red;
       text-decoration: underline;
       transform: translateY(-1px);
     }

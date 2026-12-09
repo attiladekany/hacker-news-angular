@@ -3,6 +3,12 @@ export interface GlobalState {
   isDrawerOpened: boolean;
   layoutType: LayoutType;
   favoriteItemIds: number[];
+  favoriteItemDetails: Record<number, FavoriteItemDetails>;
+}
+
+export interface FavoriteItemDetails {
+  title: string;
+  url?: string;
 }
 
 export enum LayoutType {

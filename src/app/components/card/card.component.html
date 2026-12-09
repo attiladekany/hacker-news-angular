@@ -1,16 +1,21 @@
-<mat-card class="hacker-card" (click)="onUrlClicked(item().url)">
+<mat-card class="hacker-card" (click)="onUrlClicked()">
   <mat-card-header>
-    <anonymous-svg
+    <fa-icon
       class="header-image"
       mat-card-avatar
-      [fillColor]="'#e91e63'"
-      [width]="50"
-      [height]="50"
-      [borderRadius]="50"
-    ></anonymous-svg>
+      [icon]="faNewspaper"
+    ></fa-icon>
 
     @if (item().title) {
-      <mat-card-title class="card-title">{{ item().title }}</mat-card-title>
+      <mat-card-title class="card-title">
+        @if (itemUrl) {
+          <a class="card-title-link" [href]="itemUrl" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">
+            {{ item().title }}
+          </a>
+        } @else {
+          {{ item().title }}
+        }
+      </mat-card-title>
     }
     @if (item().by) {
       <mat-card-subtitle class="card-subtitle">
@@ -34,10 +39,16 @@
           <div>type: {{ item().type }}</div>
         }
         @if (item().score) {
-          <div>score: {{ item().score }}</div>
+          <div class="card-score">
+            <fa-icon class="star-icon" [icon]="faStar"></fa-icon>
+            <span>{{ 'score: ' + item().score }}</span>
+          </div>
         }
         @if (item().time) {
-          <div>Date: {{ item().time | localeDate }}</div>
+          <div class="card-time">
+            <fa-icon class="clock-icon" [icon]="faClock"></fa-icon>
+            <span>{{ item().time | localeDate }}</span>
+          </div>
         }
       </div>
     </div>

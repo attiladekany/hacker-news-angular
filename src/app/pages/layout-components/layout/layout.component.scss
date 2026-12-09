@@ -74,6 +74,7 @@ $headerHeight: 56px;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    --mat-progress-spinner-active-indicator-color: #{$red};
   }
 }
 
@@ -143,7 +144,7 @@ $headerHeight: 56px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      color: $pink;
+      color: $red;
       text-decoration: none;
 
       &:hover {
@@ -154,7 +155,7 @@ $headerHeight: 56px;
     .remove-favorite-button {
       border: none;
       background: transparent;
-      color: $pink;
+      color: $red;
       cursor: pointer;
       font-size: 18px;
       line-height: 1;
@@ -187,8 +188,7 @@ $headerHeight: 56px;
 
 .drawer-footer {
   width: $sidenavWidth;
-  left: calc(100vw - $sidenavWidth);
-
+  right: 0;
   position: fixed;
   bottom: 75px;
 }
@@ -200,11 +200,12 @@ $headerHeight: 56px;
 
   .footer-text {
     > a {
-      color: $pink;
+      color: $red;
       text-decoration: none;
     }
     top: 45px;
-    width: 175px;
+    width: max-content;
+    white-space: nowrap;
     text-align: center;
   }
 }

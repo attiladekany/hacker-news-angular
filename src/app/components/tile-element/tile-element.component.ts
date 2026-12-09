@@ -24,6 +24,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { GlobalActions } from 'src/app/+state/global.actions';
 import { selectFavoriteItemIds$, selectIsMobile$ } from 'src/app/+state/global.selector';
+import { URLPaths } from 'src/app/others/constants';
 
 @Component({
   standalone: true,
@@ -64,7 +65,9 @@ export class TileElementComponent {
   faHeart = faHeart;
   faUpRightFromSquare = faUpRightFromSquare;
 
-  onUrlClicked(url: string | undefined): void {
+  onUrlClicked(item: Item): void {
+    const url = item.url || (typeof item.id === 'number' ? URLPaths.getHackerNewsItemUrl(item.id) : undefined);
+
     if (!url) return;
 
     window.open(url);
@@ -93,6 +96,6 @@ export class TileElementComponent {
       return;
     }
 
-    this.store.dispatch(GlobalActions.toggleFavoriteItem({ itemId: item.id }));
+    this.store.dispatch(GlobalActions.toggleFavoriteItem({ itemId: item.id, title: item.title, url: item.url }));
   }
 }

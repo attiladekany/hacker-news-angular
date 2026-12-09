@@ -1,6 +1,5 @@
 @use '../../../variables' as *;
 
-$lightPink: #ff95b9;
 .tile-content {
   margin: 5px;
 
@@ -9,6 +8,7 @@ $lightPink: #ff95b9;
   }
 
   .title-wrapper {
+    align-items: center;
     transition: 0.5s color;
 
     &:hover {
@@ -16,9 +16,11 @@ $lightPink: #ff95b9;
       color: $blue;
       cursor: pointer;
     }
-    color: $lightPink;
+    color: $red;
 
     .title-icon {
+      display: flex;
+      align-items: center;
       padding: 5px;
       font-size: 20px;
     }
@@ -36,6 +38,7 @@ $lightPink: #ff95b9;
     }
 
     .news-detail {
+      align-items: center;
       margin-left: 5px;
       margin-right: 5px;
     }
@@ -51,7 +54,7 @@ $lightPink: #ff95b9;
       }
 
       .hn-user-link:hover {
-        color: $lightPink;
+        color: $red;
         text-decoration: underline;
         transform: translateY(-1px);
       }
@@ -65,13 +68,13 @@ $lightPink: #ff95b9;
     position: absolute;
     transition: 0.5s background-color;
     background-color: rgba(0, 0, 0, 0.5);
-    border: 1px solid $lightPink;
+    border: 1px solid $red;
     border-right: none;
     border-top: none;
 
     .icon {
       font-size: 24px;
-      color: $lightPink;
+      color: $red;
     }
 
     @media (max-width: 768px) {
@@ -85,7 +88,7 @@ $lightPink: #ff95b9;
     &:hover {
       cursor: pointer;
       transition: 0.5s background-color;
-      background-color: $lightPink;
+      background-color: $red;
 
       .icon {
         color: #333;
@@ -102,7 +105,7 @@ $lightPink: #ff95b9;
     }
 
     &.active {
-      background-color: #ff5d93;
+      background-color: $red;
 
       .icon {
         color: #fff;

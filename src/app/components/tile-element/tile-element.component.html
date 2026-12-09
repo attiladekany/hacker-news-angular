@@ -7,9 +7,9 @@
     @if (small$ | async) {
       <h3
         class="tile-title"
-        (click)="onUrlClicked(item().url)"
-        (keyup.enter)="onUrlClicked(item().url)"
-        [ngClass]="{ 'has-link': !!item().url }"
+        (click)="onUrlClicked(item())"
+        (keyup.enter)="onUrlClicked(item())"
+        [ngClass]="{ 'has-link': !!item().url || item().id !== undefined }"
         role="button"
         tabindex="0"
       >
@@ -18,9 +18,9 @@
     } @else {
       <h1
         class="tile-title"
-        (click)="onUrlClicked(item().url)"
-        (keyup.enter)="onUrlClicked(item().url)"
-        [ngClass]="{ 'has-link': !!item().url }"
+        (click)="onUrlClicked(item())"
+        (keyup.enter)="onUrlClicked(item())"
+        [ngClass]="{ 'has-link': !!item().url || item().id !== undefined }"
         role="button"
         tabindex="0"
       >

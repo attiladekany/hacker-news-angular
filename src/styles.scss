@@ -2,6 +2,10 @@
 
 /* You can add global styles to this file, and also import other style files */
 
+:root {
+  --app-red: #{variables.$red};
+}
+
 html,
 body {
   height: 100%;
@@ -28,6 +32,17 @@ body {
   top: 20px !important;
   position: absolute;
 
+  &:hover,
+  &.active-link {
+    .mat-mdc-icon-button {
+      color: variables.$red;
+    }
+
+    .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-input-element {
+      color: variables.$red !important;
+    }
+  }
+
   .mat-mdc-form-field,
   .mat-mdc-text-field-wrapper,
   .mat-mdc-text-field-wrapper .mdc-text-field,
@@ -43,6 +58,7 @@ body {
 
   .mat-mdc-text-field-wrapper {
     width: 115px;
+    padding-inline: 8px !important;
 
     .mat-mdc-form-field-flex {
       display: flex !important;
@@ -51,7 +67,7 @@ body {
 
       .mat-mdc-form-field-infix {
         top: -16px;
-        left: 12px;
+        left: 0;
         padding: 0;
         width: 100px;
         min-height: 33px;
@@ -60,13 +76,16 @@ body {
 
       .mat-mdc-input-element {
         color: white !important;
-        font: 13.3333px Arial !important;
+        font-family: Arial !important;
+        font-size: 13.3333px !important;
         font-weight: 600 !important;
+        text-align: center;
       }
 
       .mat-mdc-form-field-icon-suffix {
         order: -1;
-        left: 0;
+        margin-inline-start: 0;
+        padding: 0;
       }
     }
   }

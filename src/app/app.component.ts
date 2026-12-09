@@ -18,6 +18,8 @@ import { SwUpdate } from '@angular/service-worker';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent implements OnInit {
+  readonly isWinterSeason = [11, 0, 1].includes(new Date().getMonth());
+
   private readonly _destroyRef = inject(DestroyRef);
   private readonly responsive = inject(BreakpointObserver);
   private readonly swUpdate = inject(SwUpdate);

@@ -1,6 +1,6 @@
 @use '../../../variables' as *;
 
-$activeBackgroundColor: $pink;
+$activeBackgroundColor: $red;
 $activeTextColor: white;
 
 $linkBackgroundColor: #6a7985;
@@ -19,7 +19,7 @@ $linkColor: #cc98b8;
     font-style: normal;
   }
   .title {
-    color: $pink;
+    color: $red;
     font-size: 50px;
     text-align: center;
     margin-top: 15px;
@@ -32,7 +32,7 @@ $linkColor: #cc98b8;
 
   .avatar:hover {
     cursor: pointer;
-    background-color: $pink;
+    background-color: $red;
     transition: background-color 1s;
   }
 

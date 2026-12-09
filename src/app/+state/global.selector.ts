@@ -19,3 +19,7 @@ export const selectLayoutType$ = createSelector(state, (state) => {
 export const selectFavoriteItemIds$ = createSelector(state, (state) => {
   return state.favoriteItemIds;
 });
+
+export const selectFavoriteItemDetails$ = createSelector(state, (state) => {
+  return state.favoriteItemDetails ?? {};
+});

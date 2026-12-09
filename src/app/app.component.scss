@@ -1,0 +1,64 @@
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(2px 2px at 24px 36px, rgba(255, 255, 255, 0.85) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 132px 74px, rgba(255, 255, 255, 0.7) 99%, transparent),
+    radial-gradient(2px 2px at 208px 168px, rgba(255, 255, 255, 0.8) 99%, transparent);
+  background-size: 300px 300px;
+  animation: snowfall-back 15s linear infinite;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    opacity: 0.65;
+    background-image:
+      radial-gradient(2px 2px at 48px 108px, rgba(255, 255, 255, 0.8) 99%, transparent),
+      radial-gradient(1px 1px at 154px 42px, rgba(255, 255, 255, 0.75) 99%, transparent),
+      radial-gradient(1.5px 1.5px at 192px 184px, rgba(255, 255, 255, 0.7) 99%, transparent);
+    background-size: 220px 220px;
+    animation: snowfall-middle 12s linear infinite;
+  }
+
+  &::after {
+    opacity: 0.4;
+    background-image:
+      radial-gradient(2.5px 2.5px at 82px 156px, rgba(255, 255, 255, 0.85) 99%, transparent),
+      radial-gradient(1.5px 1.5px at 278px 64px, rgba(255, 255, 255, 0.75) 99%, transparent);
+    background-size: 380px 380px;
+    animation: snowfall-front 18s linear infinite;
+  }
+}
+
+@keyframes snowfall-back {
+  to {
+    background-position: 0 300px;
+  }
+}
+
+@keyframes snowfall-middle {
+  to {
+    background-position: 0 220px;
+  }
+}
+
+@keyframes snowfall-front {
+  to {
+    background-position: 0 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow {
+    display: none;
+  }
+}

@@ -1,5 +1,5 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
-import { LayoutType } from './models/global.state';
+import { FavoriteItemDetails, LayoutType } from './models/global.state';
 
 export const GlobalActions = createActionGroup({
   source: 'Global',
@@ -8,7 +8,8 @@ export const GlobalActions = createActionGroup({
     'Toggle drawer': emptyProps(),
     'Set layout type': props<{ layoutType: LayoutType }>(),
     'Refresh initial page data': emptyProps(),
-    'Toggle favorite item': props<{ itemId: number }>(),
+    'Toggle favorite item': props<{ itemId: number; title?: string; url?: string }>(),
     'Remove favorite item': props<{ itemId: number }>(),
+    'Cache favorite item details': props<{ items: Array<{ id: number } & FavoriteItemDetails> }>(),
   },
 });

@@ -15,7 +15,13 @@
       <div class="favorites-list">
         @if ((favoriteItemIds$ | async)?.length) {
           <ul>
-            @for (favorite of getFavoriteLinks((favoriteItemIds$ | async) ?? []); track favorite.id) {
+            @for (
+              favorite of getFavoriteLinks(
+                (favoriteItemIds$ | async) ?? [],
+                (favoriteItemDetails$ | async) ?? {}
+              );
+              track favorite.id
+            ) {
               <li class="favorite-list-item">
                 <a [href]="favorite.href" target="_blank" rel="noopener noreferrer">{{ favorite.label }}</a>
                 <button
@@ -76,10 +82,9 @@
         @if (isLoading()) {
           <div class="loading-wrapper">
             <mat-spinner
-              class="loading-spinner"
+              class="loading-spinner center"
               diameter="{{ (small$ | async) === false ? 100 : 50 }}"
               strokeWidth="{{ (small$ | async) === false ? 10 : 5 }}"
-              class="center"
             ></mat-spinner>
           </div>
         }
