@@ -1,6 +1,6 @@
 <app-header-toolbar [title]="title()" [isLoading]="isLoading()"></app-header-toolbar>
 
-<mat-drawer-container class="drawer-container" autosize [ngClass]="{ 'initial-loading': isLoading() && entities().length === 0 }">
+<mat-drawer-container class="drawer-container" autosize>
   <mat-drawer class="drawer-sidenav" mode="side" position="end" [opened]="isDrawerOpened$ | async">
     <h2>Hacker news</h2>
 
@@ -78,17 +78,17 @@
             }
           </mat-grid-list>
         }
-
-        @if (isLoading()) {
-          <div class="loading-wrapper centered-loading-spinner">
-            <mat-spinner
-              class="loading-spinner center"
-              diameter="{{ (small$ | async) === false ? 100 : 50 }}"
-              strokeWidth="{{ (small$ | async) === false ? 10 : 5 }}"
-            ></mat-spinner>
-          </div>
-        }
       </div>
     </div>
   </div>
 </mat-drawer-container>
+
+@if (isLoading()) {
+  <div class="loading-wrapper centered-loading-spinner">
+    <mat-spinner
+      class="loading-spinner"
+      diameter="{{ (small$ | async) === false ? 100 : 50 }}"
+      strokeWidth="{{ (small$ | async) === false ? 10 : 5 }}"
+    ></mat-spinner>
+  </div>
+}

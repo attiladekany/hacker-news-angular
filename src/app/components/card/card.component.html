@@ -35,9 +35,6 @@
   <mat-card-content class="mat-card-content">
     <div class="flex-container">
       <div class="card-text-content">
-        @if (item().type) {
-          <div>type: {{ item().type }}</div>
-        }
         @if (item().score) {
           <div class="card-score">
             <fa-icon class="star-icon" [icon]="faStar"></fa-icon>
@@ -52,12 +49,5 @@
         }
       </div>
     </div>
-    @if (item().url) {
-      <a class="outer-link" [href]="item().url" (click)="$event.preventDefault()">
-        <span class="outer-link-text">
-          {{ item().url }}
-        </span>
-      </a>
-    }
   </mat-card-content>
 </mat-card>
