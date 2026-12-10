@@ -1,7 +1,20 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FooterToolbarComponent } from './components/footer-toolbar/footer-toolbar.component';
-import { map, switchMap, take } from 'rxjs';
+import {
+  EMPTY,
+  catchError,
+  exhaustMap,
+  filter,
+  from,
+  fromEvent,
+  interval,
+  map,
+  merge,
+  of,
+  switchMap,
+  take,
+} from 'rxjs';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { Store } from '@ngrx/store';
@@ -9,6 +22,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { GlobalActions } from './+state/global.actions';
 import { selectIsMobile$ } from './+state/global.selector';
 import { SwUpdate } from '@angular/service-worker';
+
+const UPDATE_CHECK_INTERVAL = 6 * 60 * 60 * 1000;
 
 @Component({
   selector: 'app-root',
@@ -24,6 +39,7 @@ export class AppComponent implements OnInit {
   private readonly responsive = inject(BreakpointObserver);
   private readonly swUpdate = inject(SwUpdate);
   private readonly store = inject(Store);
+  private readonly reloadingVersionHashes = new Set<string>();
 
   ngOnInit(): void {
     this._setIsMobileListener();
@@ -53,12 +69,30 @@ export class AppComponent implements OnInit {
     if (!this.swUpdate.isEnabled) return;
 
     this.swUpdate.versionUpdates.pipe(takeUntilDestroyed(this._destroyRef)).subscribe((event) => {
-      if (event.type !== 'VERSION_READY') return;
+      if (event.type !== 'VERSION_READY' || this.reloadingVersionHashes.has(event.latestVersion.hash)) return;
 
-      if (confirm("You're using an old version of the control panel. Want to update?")) {
-        window.location.reload();
-      }
+      this.reloadingVersionHashes.add(event.latestVersion.hash);
+      window.location.reload();
     });
+
+    merge(
+      of(undefined),
+      interval(UPDATE_CHECK_INTERVAL),
+      fromEvent(window, 'online'),
+      fromEvent(document, 'visibilitychange').pipe(filter(() => document.visibilityState === 'visible')),
+    )
+      .pipe(
+        takeUntilDestroyed(this._destroyRef),
+        exhaustMap(() =>
+          from(this.swUpdate.checkForUpdate()).pipe(
+            catchError((error: unknown) => {
+              console.error('Failed to check for an app update.', error);
+              return EMPTY;
+            }),
+          ),
+        ),
+      )
+      .subscribe();
   }
 
   private _setIsMobile(isMobile: boolean): void {
