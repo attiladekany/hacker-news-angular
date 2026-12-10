@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { MatRippleModule } from '@angular/material/core';
 import { Store } from '@ngrx/store';
 import { selectIsMobile$ } from 'src/app/+state/global.selector';
+import { GlobalActions } from 'src/app/+state/global.actions';
 
 @Component({
   selector: 'app-footer-toolbar',
@@ -24,5 +25,9 @@ export class FooterToolbarComponent {
   onDateChanged(date: string): void {
     this.date = date;
     this.router.navigate(['news', date]);
+  }
+
+  onHamburgerClicked(): void {
+    this.store.dispatch(GlobalActions.toggleDrawer());
   }
 }

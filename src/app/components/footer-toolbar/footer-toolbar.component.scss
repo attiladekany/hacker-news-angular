@@ -23,6 +23,10 @@ $linkColor: #cc98b8;
     min-width: 0;
   }
 
+  > .date-picker {
+    min-width: 115px;
+  }
+
   .nav-element {
     color: white;
     background-color: transparent;
@@ -52,4 +56,10 @@ $linkColor: #cc98b8;
   margin: 5px 0;
   top: 22px;
   position: relative;
+}
+
+@media (max-width: 959.98px) {
+  .toolbar-nav {
+    padding-inline: 8px;
+  }
 }

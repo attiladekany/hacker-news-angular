@@ -19,7 +19,7 @@ import {
   faUser,
   IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
-import { faComment } from '@fortawesome/free-regular-svg-icons';
+import { faComment, faStar as faRegularStar } from '@fortawesome/free-regular-svg-icons';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { GlobalActions } from 'src/app/+state/global.actions';
@@ -58,11 +58,11 @@ export class TileElementComponent {
   faClock = faClock;
   faUser = faUser;
   faStar = faStar;
+  faRegularStar = faRegularStar;
   faBook = faBook;
   faNewspaper = faNewspaper;
   faGripLinesVertical = faGripLinesVertical;
   faShareNodes = faShareNodes;
-  faHeart = faHeart;
   faUpRightFromSquare = faUpRightFromSquare;
 
   onUrlClicked(item: Item): void {

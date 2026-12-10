@@ -1,6 +1,6 @@
 <mat-toolbar class="toolbar-nav">
   <button class="nav-element" mat-flat-button routerLink="/news/top" routerLinkActive="active-link" matRipple>
-    <mat-icon class="material-icons color_blue"> favorite</mat-icon>
+    <mat-icon class="material-icons color_blue">whatshot</mat-icon>
     <span class="nav-element-text">Top {{ (small$ | async) === false ? ' stories' : '' }}</span>
   </button>
 
@@ -23,6 +23,18 @@
 
   <button class="nav-element" mat-flat-button routerLink="/news/job" routerLinkActive="active-link" matRipple>
     <mat-icon class="material-icons color_blue">work</mat-icon>
-    <span class="nav-element-text">Job {{ (small$ | async) === false ? ' stories' : '' }}</span>
+    <span class="nav-element-text">Jobs</span>
   </button>
+
+  @if (small$ | async) {
+    <button
+      class="nav-element"
+      mat-flat-button
+      matRipple
+      (click)="onHamburgerClicked()"
+      aria-label="Open side menu"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
 </mat-toolbar>

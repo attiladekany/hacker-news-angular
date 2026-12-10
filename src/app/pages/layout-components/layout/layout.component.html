@@ -80,7 +80,7 @@
         }
 
         @if (isLoading()) {
-          <div class="loading-wrapper">
+          <div class="loading-wrapper centered-loading-spinner">
             <mat-spinner
               class="loading-spinner center"
               diameter="{{ (small$ | async) === false ? 100 : 50 }}"

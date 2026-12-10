@@ -47,4 +47,10 @@
       line-height: 56px;
     }
   }
+
+  @media (max-width: 959.98px) {
+    .hamburger-icon {
+      display: none;
+    }
+  }
 }

@@ -37,7 +37,7 @@ export const routes: Routes = [
       },
       {
         path: 'job',
-        title: 'Job stories',
+        title: 'Jobs',
         component: BasePageComponent,
         resolve: { ids: getIds$ },
         data: { service: JobStoriesService, uri: URLPaths.JOB_STORIES },

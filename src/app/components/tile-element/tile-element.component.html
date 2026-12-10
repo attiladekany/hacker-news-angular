@@ -28,15 +28,16 @@
       </h1>
     }
   </div>
+  @let isFavorite = ((favoriteItemIds$ | async) ?? []).includes(item().id ?? -1);
   <div
     class="favorite-icon action-icon"
-    [ngClass]="{ active: ((favoriteItemIds$ | async) ?? []).includes(item().id ?? -1), 'favorite-icon-right': !item().url }"
+    [ngClass]="{ active: isFavorite, 'favorite-icon-right': !item().url }"
     (click)="onFavoriteClicked(item())"
     (keyup.enter)="onFavoriteClicked(item())"
     role="button"
     tabindex="0"
   >
-    <fa-icon class="icon" [icon]="faHeart"></fa-icon>
+    <fa-icon class="icon" [icon]="isFavorite ? faStar : faRegularStar"></fa-icon>
   </div>
   @if (item().url) {
     <div class="share-icon action-icon" (click)="onShareClicked(item())" (keyup.enter)="onShareClicked(item())" role="button" tabindex="0">

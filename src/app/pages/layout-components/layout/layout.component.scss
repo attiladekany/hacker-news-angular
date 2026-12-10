@@ -70,6 +70,26 @@ $headerHeight: 56px;
   height: 200px;
   position: relative;
 
+  &.centered-loading-spinner {
+    position: fixed;
+    top: 50vh;
+    left: 50vw;
+    z-index: 1001;
+    width: max-content;
+    height: max-content;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    .loading-spinner {
+      position: static;
+      margin: 0;
+      transform: none;
+    }
+  }
+
   .loading-spinner {
     position: absolute;
     top: 50%;
