@@ -1,20 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FooterToolbarComponent } from './components/footer-toolbar/footer-toolbar.component';
-import {
-  EMPTY,
-  catchError,
-  exhaustMap,
-  filter,
-  from,
-  fromEvent,
-  interval,
-  map,
-  merge,
-  of,
-  switchMap,
-  take,
-} from 'rxjs';
+import { EMPTY, catchError, exhaustMap, filter, from, fromEvent, interval, map, merge, of, switchMap, take } from 'rxjs';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
 import { Store } from '@ngrx/store';
@@ -23,7 +10,7 @@ import { GlobalActions } from './+state/global.actions';
 import { selectIsMobile$ } from './+state/global.selector';
 import { SwUpdate } from '@angular/service-worker';
 
-const UPDATE_CHECK_INTERVAL = 6 * 60 * 60 * 1000;
+const UPDATE_CHECK_INTERVAL = 60 * 60 * 1000;
 
 @Component({
   selector: 'app-root',
